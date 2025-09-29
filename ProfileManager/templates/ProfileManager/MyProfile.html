@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #9face6);
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .profile-container {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      width: 100%;
+      max-width: 650px;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #222;
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+
+    h3 {
+      margin-top: 2rem;
+      color: #6a11cb;
+      font-size: 1.4rem;
+      border-left: 4px solid #2575fc;
+      padding-left: 8px;
+    }
+
+    .profile-details p {
+      font-size: 1rem;
+      margin: 10px 0;
+      color: #555;
+      padding: 8px 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .profile-details strong {
+      color: #222;
+      margin-right: 5px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+    }
+
+    ul li {
+      background: #f9fafe;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #e3e6f0;
+      font-size: 0.95rem;
+      color: #333;
+      transition: 0.3s;
+    }
+
+    ul li:hover {
+      background: #eef4ff;
+      transform: scale(1.02);
+    }
+
+    ul li span.default {
+      color: #2575fc;
+      font-weight: bold;
+      margin-left: 8px;
+    }
+
+    .actions, .back-link {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    a {
+      text-decoration: none;
+      background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 500;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+    }
+
+    a:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-container">
+    <h2>👤 My Profile</h2>
+    
+    <div class="profile-details">
+      <p><strong>Name:</strong> {{ profile.name }}</p>
+      <p><strong>Mobile:</strong> {{ profile.mobile }}</p>
+      <p><strong>DOB:</strong> {{ profile.dob }}</p>
+      <p><strong>Gender:</strong> {{ profile.gender }}</p>
+      <p><strong>Role:</strong> {{request.user.profile.role}}</p>
+    </div>
+
+    <h3>📍 Addresses</h3>
+    <ul>
+      {% for address in profile.addresses.all %}
+        <li>
+          {{ address.address_line }}, 
+          {{ address.city }}, 
+          {{ address.state }} - {{ address.pin }}, 
+          {{ address.country }}
+          {% if address.is_default %}<span class="default">(Default)</span>{% endif %}
+        </li>
+      {% empty %}
+        <li>No addresses added yet.</li>
+      {% endfor %}
+    </ul>
+
+    <div class="actions">
+      <a href="{% url 'profile_Update' %}">✏️ Edit Profile</a>
+      <a href="{% url 'address_create' %}">➕ Add Address</a>
+      {{request.user.profile.role}}
+    </div>
+
+    <div class="back-link">
+      {% if request.user.profile.role == "DeliveryCaptian" %}
+        <a href="{% url 'captain_dashboard' %}">⬅️ Back to Dashboard</a>
+      {% else %}
+        <a href="{% url 'user_dashboard' %}">⬅️ Back to Dashboard</a>
+      {% endif %}
+    </div>
+  </div>
+
+</body>
+</html>

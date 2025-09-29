@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Success</title>
+</head>
+<body>
+  <h2>✅ Payment Successful</h2>
+  <p>You will be redirected shortly...</p>
+
+  <!-- Auto-submit form to confirmBuy -->
+  <form id="confirm-form" action="{% url 'confirmBuy' product_id %}" method="POST" style="display:none;">
+    {% csrf_token %}
+  </form>
+
+  <script>
+    window.onload = function() {
+      document.getElementById("confirm-form").submit();
+    };
+  </script>
+</body>
+</html>

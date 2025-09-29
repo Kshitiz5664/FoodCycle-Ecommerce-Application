@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Product</title>
+  <style>
+    /* Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f0f4f8, #e8ebf2);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+    }
+
+    .form-container {
+      background: #fff;
+      max-width: 800px;
+      width: 100%;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.12);
+      animation: fadeIn 0.6s ease;
+    }
+
+    .form-container h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #333;
+      text-align: center;
+    }
+
+    .form-container h3 {
+      font-size: 20px;
+      margin: 25px 0 10px;
+      color: #444;
+      border-left: 4px solid #28a745;
+      padding-left: 10px;
+    }
+
+    form p {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #555;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #28a745;
+      outline: none;
+      box-shadow: 0 0 6px rgba(40, 167, 69, 0.2);
+    }
+
+    .btn-success {
+      background: #28a745;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+
+    .btn-success:hover {
+      background: #218838;
+      transform: scale(1.02);
+      box-shadow: 0 6px 15px rgba(33, 136, 56, 0.25);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Image form styling */
+    .image-upload {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px dashed #aaa;
+      margin-bottom: 15px;
+    }
+    .image-upload:hover {
+      background: #eef6f1;
+      border-color: #28a745;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h1>🛒 Add New Product</h1>
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      
+      <!-- Product form -->
+      {{ form.as_p }}
+
+      <!-- Images -->
+      <h3>Upload Images</h3>
+      {{ formset.management_form }}
+      {% for subform in formset %}
+        <div class="image-upload">
+          {{ subform.as_p }}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="btn-success">✅ Save Product & Images</button>
+    </form>
+  </div>
+
+</body>
+</html>

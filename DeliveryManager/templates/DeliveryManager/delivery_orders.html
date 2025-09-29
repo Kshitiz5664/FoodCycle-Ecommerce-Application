@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📦 My Assigned Orders</title>
+  <style>
+    /* Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f9fafc, #eef1f6);
+      min-height: 100vh;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 25px;
+      color: #333;
+      text-align: center;
+    }
+
+    .order-list {
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: row;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0px 12px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-body {
+      padding: 20px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .card-text {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      margin-right: 10px;
+    }
+
+    .btn-map {
+      background: #28a745;
+      color: white;
+    }
+    .btn-map:hover {
+      background: #218838;
+      transform: scale(1.03);
+    }
+
+    .btn-edit {
+      background: #007bff;
+      color: white;
+    }
+    .btn-edit:hover {
+      background: #0069d9;
+      transform: scale(1.03);
+    }
+
+    .empty-message {
+      text-align: center;
+      font-size: 16px;
+      color: #777;
+      padding: 40px 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .card {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>📦 My Assigned Orders</h2>
+
+    <div class="order-list">
+      {% for order in orders %}
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title">Order #{{ order.id }} - {{ order.product.name }}</h5>
+            <p class="card-text">
+              👤 Buyer: {{ order.buyer.name }} <br>
+              🏬 Seller: {{ order.seller.name }} <br>
+              📍 Pickup: {{ order.pickup_address.address_line }}, {{ order.pickup_address.city }} <br>
+              📍 Drop: {{ order.drop_address.address_line }}, {{ order.drop_address.city }} <br>
+              💰 Price: <strong>{{ order.total_price }}</strong> <br>
+              🚦 Status: {{ order.get_status_display }}
+            </p>
+
+            <!-- Buttons -->
+           <a href="{% url 'view_order_map' order.id %}" class="btn btn-map">🗺️ See on Map</a>
+
+            <a href="{% url 'order_detail' order.pk %}" class="btn btn-edit">✏️ Edit Status</a>
+          </div>
+        </div>
+      {% empty %}
+        <p class="empty-message">You don’t have any assigned orders yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+</body>
+</html>

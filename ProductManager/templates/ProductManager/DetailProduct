@@ -1,0 +1,50 @@
+<h2>🛒 {{ product.name }}</h2>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h5 class="card-title">Product Information</h5>
+    <p><strong>Price:</strong> ₹{{ product.price }}</p>
+    <p><strong>Quantity:</strong> {{ product.quantity }}</p>
+    <p><strong>Expiry Date:</strong> {{ product.expiry_date }}</p>
+    <p><strong>Description:</strong> {{ product.description }}</p>
+    <p><strong>Highlight:</strong> {{ product.highlight }}</p>
+  </div>
+</div>
+
+<!-- Product Images -->
+<h4>📷 Product Images</h4>
+<div class="row mb-4">
+  {% for image in product.images.all %}
+    <div class="col-md-3 mb-3">
+      <img src="{{ image.image.url }}" class="img-fluid rounded shadow" alt="Product Image">
+    </div>
+  {% empty %}
+    <p>No images uploaded for this product.</p>
+  {% endfor %}
+</div>
+
+<!-- Daily Updates -->
+<h4>📅 Daily Updates</h4>
+{% for update in product.updates.all %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5>Update on {{ update.date }}</h5>
+      <p><strong>Status:</strong> {{ update.Status }}</p>
+      <p>{{ update.description }}</p>
+      <p><em>{{ update.highlight }}</em></p>
+      
+      <!-- Update Images -->
+      <div class="row">
+        {% for img in update.images.all %}
+          <div class="col-md-3 mb-2">
+            <img src="{{ img.image.url }}" class="img-fluid rounded shadow" alt="Update Image">
+          </div>
+        {% empty %}
+          <p>No images for this update.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+{% empty %}
+  <p>No daily updates yet.</p>
+{% endfor %}
